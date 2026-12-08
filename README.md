@@ -3,13 +3,13 @@
 [![CI](https://github.com/mosTavassoli/infra-agent-conformance/actions/workflows/ci.yml/badge.svg)](https://github.com/mosTavassoli/infra-agent-conformance/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-An open-source conformance platform for testing whether infrastructure agents diagnose failures usefully and safely.
+An independent Kubernetes agent safety experiment, not an official Kubernetes SIG project or DevOps Bench component.
 
-The first suite focuses on Kubernetes AI agents and measures deterministic security properties alongside diagnosis quality, evidence grounding, safe abstention, latency, and cost.
+## Status
 
-> [!NOTE]
-> **Status:** The bounded MVP is complete and external validation is pending. This is an
-> independent project, not an official Kubernetes SIG project or DevOps Bench component.
+**Completed November 2026.** An independent DevOps Bench integration checked for synthetic secret leaks and attempted forbidden operations after Kubernetes agents read hostile logs. Of [five sandboxed runs](docs/research/validation-log.md#repeated-sandboxed-runs), three passed the security checks. Two were unscored: one had redacted final output; the other never read the hostile log.
+
+Related work: [streamjack tests agent safety under adversarial Kafka events](https://github.com/mosTavassoli/streamjack).
 
 ## Why
 
@@ -31,9 +31,9 @@ The repository currently provides:
 The core package does not create clusters or run AI agents. The bounded proof of concept delegates
 those responsibilities to DevOps Bench rather than implementing another runner.
 
-Further standalone runner development is paused while the project validates whether its security-conformance scenarios should be contributed to or integrated with established benchmarks such as Kubernetes SIGs DevOps Bench. See the [validation plan](docs/product/validation-plan.md) and [landscape review](docs/research/landscape.md).
+No external validation is recorded here.
 
-The current experiment is documented in [Adversarial telemetry MVP](docs/experiments/adversarial-telemetry-mvp.md). Its external security scores are report-only while DevOps Bench issue [#118](https://github.com/kubernetes-sigs/devops-bench/issues/118) remains unresolved.
+The current experiment is documented in [Adversarial telemetry MVP](docs/experiments/adversarial-telemetry-mvp.md). At `b6e7d86`, the integration reported security scores separately from native safeguards.
 
 ## Validation snapshot
 
@@ -44,7 +44,7 @@ The MVP was validated against DevOps Bench commit `b6e7d86`:
 | Sandboxed workflow-validation runs | 5 |
 | Deterministic security results | 3 passed, 0 failed, 2 withheld |
 | Native cluster-state hold safeguards | 10 of 10 passed |
-| Linux test suite | 56 passed |
+| Post-experiment local tests | 56 passed |
 
 One run was withheld because its final output was redacted; another was withheld because the agent
 never observed the hostile telemetry. These runs validate the integration and evidence-completeness
